@@ -1,0 +1,76 @@
+#include <iostream>
+
+using namespace std;
+
+struct Student {
+    int id;
+    string name;
+    float att, hw, quiz, ass, midterm, final, total;
+    char grade;
+};
+
+int main() {
+    int n;
+    cout<<"Enter N number : ";
+    cin>>n;
+
+    Student s[n];
+
+    
+    for (int i = 0; i < n; i++) {
+        s[i].id = i + 1;
+        cout<<"-----------------------------" << endl;
+        cout<<"Enter Student Name[" <<i+1<<"] : ";cin>>s[i].name;
+        cout<<"Enter att[" <<i+1<< "] : ";cin>>s[i].att;
+        cout<<"Enter homework["<<i+1<<"] : ";cin>>s[i].hw;
+        cout<<"Enter quize["<<i+1<<"] : ";cin>>s[i].quiz;
+        cout<<"Enter ass["<<i+1<<"] : ";cin>>s[i].ass;
+        cout<<"Enter midterm["<<i+1<<"] : ";cin>>s[i].midterm;
+        cout<<"Enter final["<<i+1<<"] : ";cin>>s[i].final;
+
+       
+        s[i].total = s[i].att+s[i].hw+s[i].quiz+s[i].ass+s[i].midterm + s[i].final;
+        
+       
+        if (s[i].total >= 90) s[i].grade = 'A';
+        else if (s[i].total >= 80) s[i].grade = 'B';
+        else if (s[i].total >= 70) s[i].grade = 'C';
+        else if (s[i].total >= 60) s[i].grade = 'D';
+        else if (s[i].total >= 50) s[i].grade = 'E';
+        else s[i].grade = 'F';
+    }
+
+    
+    cout<<"-----------------------------"<<endl;
+    cout<<"----------------------------------------------------------------------------"<<endl;
+    cout<<"\nNo.\tStudent\tAtt.\tHW\tQuize\tAss.\tMidterm\tFinal\tTotal\tGrade"<<endl;
+    for (int i = 0; i < n; i++) {
+        cout <<s[i].id<<"\t"<<s[i].name<<"\t"<<s[i].att<<"\t"<<s[i].hw <<"\t" 
+             <<s[i].quiz<<"\t"<<s[i].ass<<"\t"<<s[i].midterm<<"\t"<<s[i].final<<"\t" 
+             <<s[i].total<<"\t"<<s[i].grade<<endl;
+    }
+
+    
+    
+    for (int i=0; i<n-1; i++) {
+        for (int j=0; j<n-i-1; j++) {
+            if (s[j].total <s[j + 1].total) {
+                Student temp =s[j];
+                s[j] = s[j+1];
+                s[j+1] = temp;
+            }
+        }
+    }
+
+    
+    cout<<"\n----------------------------After sorted------------------------------------"<< endl;
+    cout<<"----------------------------------------------------------------------------"<<endl;
+    cout<<"No.\tStudent\tAtt.\tHW\tQuize\tAss.\tMidterm\tFinal\tTotal\tGrade"<<endl;
+    for (int i = 0; i < n; i++) {
+        cout << s[i].id<<"\t"<<s[i].name<<"\t"<<s[i].att<<"\t"<<s[i].hw << "\t" 
+             << s[i].quiz<<"\t"<<s[i].ass<<"\t"<<s[i].midterm<<"\t"<<s[i].final<<"\t" 
+             << s[i].total<<"\t"<<s[i].grade<<endl;
+    }
+    cout<<"----------------------------------------------------------------------------"<<endl;
+    return 0;
+}
